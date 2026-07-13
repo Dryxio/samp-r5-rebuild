@@ -1,0 +1,67 @@
+{
+    "announce": false,
+    "artwork": {
+        "enable": false,
+        "models_path": "models",
+        "port": 7777
+    },
+    "chat_input_filter": true,
+    "enable_query": true,
+    "game": {
+        "allow_interior_weapons": true,
+        "gravity": 0.008,
+        "lag_compensation_mode": 1,
+        "map": "San Andreas",
+        "mode": "R5 Baseline",
+        "time": 12,
+        "use_all_animations": true,
+        "use_entry_exit_markers": false,
+        "use_nametags": true,
+        "use_stunt_bonuses": false,
+        "validate_animations": true,
+        "weather": 10
+    },
+    "language": "English",
+    "logging": {
+        "enable": true,
+        "file": "r5-baseline-server.log",
+        "log_chat": true,
+        "log_connection_messages": true,
+        "log_deaths": true,
+        "timestamp_format": "[%Y-%m-%dT%H:%M:%S%z]",
+        "use_prefix": true,
+        "use_timestamp": true
+    },
+    "max_bots": 0,
+    "max_players": 8,
+    "name": "SA-MP R5 Local Baseline",
+    "network": {
+        "allow_037_clients": true,
+        "bind": "127.0.0.1",
+        "in_vehicle_sync_rate": 30,
+        "minimum_connection_time": 0,
+        "on_foot_sync_rate": 30,
+        "player_timeout": 10000,
+        "port": 7777,
+        "stream_radius": 200.0,
+        "stream_rate": 1000,
+        "use_lan_mode": true,
+        "use_omp_encryption": false
+    },
+    "password": "",
+    "pawn": {
+        "legacy_plugins": [],
+        "main_scripts": [
+            "r5_baseline 1"
+        ],
+        "side_scripts": []
+    },
+    "rcon": {
+        "allow_teleport": false,
+        "enable": false,
+        "password": "local-test-only"
+    },
+    "sleep": 5.0,
+    "use_dyn_ticks": true,
+    "website": "local.invalid"
+}

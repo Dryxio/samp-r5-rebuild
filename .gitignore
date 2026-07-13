@@ -1,0 +1,25 @@
+# Private reference material
+/private/**
+!/private/.gitkeep
+
+# Build products
+/build*/
+/out/
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exp
+
+# Runtime output
+*.log
+*.dmp
+*.pcap
+*.pcapng
+
+# IDE and OS files
+.DS_Store
+.idea/
+.vscode/
