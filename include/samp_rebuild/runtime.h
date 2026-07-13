@@ -7,5 +7,6 @@
 #include <windows.h>
 
 DWORD WINAPI samp_runtime_worker(LPVOID parameter);
+void samp_runtime_request_stop(void);
 
 #endif

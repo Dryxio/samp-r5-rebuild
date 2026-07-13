@@ -53,8 +53,13 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "include\samp_rebuild") -Destination
 
 $sources = @(
     "src\platform\windows\dllmain.c",
+    "src\platform\windows\file_identity.c",
     "src\bootstrap\runtime.c",
+    "src\bootstrap\gta_observer.c",
+    "src\bootstrap\gta_state_bridge.c",
+    "src\bootstrap\state_bridge.c",
     "src\bootstrap\launch_options.c",
+    "src\crypto\sha256.c",
     "src\logging\logger.c"
 )
 $localSources = @()
@@ -66,6 +71,26 @@ foreach ($relative in $sources) {
     $destination = Join-Path $BuildRoot (Split-Path -Leaf $source)
     Copy-Item -LiteralPath $source -Destination $destination
     $localSources += $destination
+}
+
+$stateBridgeSource = Get-Content -LiteralPath (Join-Path $repoRoot "src\bootstrap\gta_state_bridge.c") -Raw
+$nominalCas = [regex]::Matches(
+    $stateBridgeSource,
+    'InterlockedCompareExchange\s*\(\s*\(LONG \*\)state_address\s*,\s*5\s*,\s*0\s*\)'
+)
+if ($nominalCas.Count -ne 1) {
+    throw "State bridge must contain exactly one nominal GTA CAS 0-to-5; found $($nominalCas.Count)."
+}
+if ([regex]::Matches($stateBridgeSource, 'InterlockedCompareExchange\s*\(').Count -ne 1) {
+    throw "State bridge contains an additional InterlockedCompareExchange call."
+}
+foreach ($forbiddenApi in @("VirtualProtect", "WriteProcessMemory")) {
+    if ($stateBridgeSource.Contains($forbiddenApi)) {
+        throw "State bridge contains forbidden API: $forbiddenApi"
+    }
+}
+if (-not $stateBridgeSource.Contains("VirtualQuery")) {
+    throw "State bridge must validate target pages with VirtualQuery."
 }
 
 $output = Join-Path $BuildRoot "samp.dll"
@@ -108,14 +133,15 @@ if ($candidateHash -eq $originalHashes["samp.dll"]) {
 
 $metadata = [ordered]@{
     BuiltAtUtc = (Get-Date).ToUniversalTime().ToString("O")
-    Version = "0.0.1-bootstrap"
+    Version = "0.0.3-state-bridge"
     Compiler = "Microsoft Visual C++ .NET 2003 x86"
     CandidateRoot = $CandidateRoot
     CandidateSHA256 = $candidateHash
     CandidateBytes = (Get-Item -LiteralPath $candidateDll).Length
     OriginalSHA256 = $originalHashes["samp.dll"]
     OriginalPreservedAt = $candidateSeed
-    Behavior = "logging and bounded launch parsing only; no GTA hooks, GTA writes, or network"
+    Behavior = "exact GTA identity/page/signature gates; one atomic state CAS 0-to-5; read-only observation; no hooks, VirtualProtect, other GTA writes, or network"
+    NominalGtaCasCount = $nominalCas.Count
 }
 $metadata | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $BuildRoot "build.json") -Encoding UTF8
 $metadata | Format-List

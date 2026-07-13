@@ -6,11 +6,14 @@ replacement for SA-MP 0.3.7-R5.
 ## Current milestone
 
 The frozen reference, deterministic local server, and isolated trace
-installation are operational. The original bootstrap is mapped, and the first
-from-scratch candidate `samp.dll` now loads successfully through the original
-launcher. Version `0.0.1-bootstrap` provides logging, bounded launch parsing,
-and worker startup with no GTA hooks or networking. The next milestone is a
-read-only, runtime-hash-gated GTA observer.
+installation are operational. The original bootstrap is mapped, and the
+from-scratch candidate `samp.dll` loads successfully through the original
+launcher. Version `0.0.3-state-bridge` now verifies the full GTA identity,
+memory-region protections, and the exact 30-byte R5 opcode signature before its
+only GTA write: an atomic state transition from `0` to `5`. Unmodified GTA then
+advanced through `5 → 6 → 7`; the candidate deliberately did not force state
+`8`. The next milestone is to characterize and decompose the original
+post-state-`7` integration boundary before reproducing any hook or patch batch.
 
 ## Repository boundaries
 

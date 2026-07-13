@@ -1,7 +1,7 @@
 #ifndef SAMP_REBUILD_VERSION_H
 #define SAMP_REBUILD_VERSION_H
 
-#define SAMP_REBUILD_VERSION "0.0.1-bootstrap"
+#define SAMP_REBUILD_VERSION "0.0.3-state-bridge"
 #define SAMP_REBUILD_TARGET "SA-MP 0.3.7-R5 / GTA-SA 1.0 US"
 
 #endif

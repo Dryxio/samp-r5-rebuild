@@ -23,3 +23,20 @@ client DLL.
 - Every implementation task must add an automated check or a deterministic
   in-game verification scenario.
 - Do not commit or redistribute proprietary executables or game assets.
+
+## Orchestration model
+
+- The root agent is the project leader and context owner. It owns milestone
+  selection, task decomposition, acceptance decisions, roadmap maintenance,
+  evidence integration, and user-facing status.
+- Delegate bounded execution and research tasks to worker agents. Give each
+  task explicit scope, mutation permissions, deliverables, and stop conditions.
+- Use an independent read-only reviewer for changes that write GTA memory,
+  install hooks, parse network data, change protocol behavior, or materially
+  weaken a runtime guard.
+- A worker report is not acceptance. The leader accepts a milestone only after
+  reviewing reproducible evidence and closing every blocking review finding.
+- Keep proprietary raw traces and binaries under `private/`; the leader records
+  sanitized conclusions progressively under `evidence/`, `specs/`, and `docs/`.
+- The leader should preserve its high-level context by avoiding routine build,
+  deployment, tracing, and implementation work when these can be delegated.

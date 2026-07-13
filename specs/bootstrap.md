@@ -1,6 +1,6 @@
 # Client bootstrap compatibility specification
 
-Status: initial evidence-backed draft.
+Status: evidence-backed through candidate `0.0.3-state-bridge`.
 
 ## Reference identity
 
@@ -38,10 +38,25 @@ observable behavior:
 
 ## Candidate coverage
 
-Version `0.0.1-bootstrap` now passes a real VM load through the original
-`samp.exe`. It implements bounded launch parsing, PE32 host inspection, logging,
-and an out-of-loader-lock worker. It deliberately stops before GTA identity
-hashing, GTA state reads, resources, hooks, or networking.
+Version `0.0.3-state-bridge` passes a strict real-VM scenario through the
+original `samp.exe`. In addition to bounded parsing, PE32 inspection, and full
+runtime SHA-256 verification, it fail-closes unless all of the following hold:
+
+- exact supported GTA file size, hash, PE type, image base, and image size;
+- signature region is committed `MEM_IMAGE` with base protection
+  `PAGE_EXECUTE_READ`;
+- all 30 expected bytes match at GTA address `0x00747483`;
+- state region is committed writable `MEM_IMAGE`;
+- current state at `0x00C8D4C0` is exactly `0`.
+
+After those gates, the candidate performs one atomic compare-and-swap from
+state `0` to `5`. The strict scenario observed exactly `5 → 6 → 7`, final state
+`7`, no state `8`, and an unchanged signature. It performs no hooks, patch
+batches, resource construction, or networking.
+
+State `8` is not a safe shortcut. The original client performs its post-ready
+integration work between observed states `7` and `8`; that boundary must be
+decomposed before the candidate reproduces any part of it.
 
 ## Original runtime sequence
 

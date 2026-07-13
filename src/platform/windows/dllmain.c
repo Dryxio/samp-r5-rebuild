@@ -8,6 +8,10 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
     HANDLE worker;
 
     (void)reserved;
+    if (reason == DLL_PROCESS_DETACH) {
+        samp_runtime_request_stop();
+        return TRUE;
+    }
     if (reason != DLL_PROCESS_ATTACH) {
         return TRUE;
     }
