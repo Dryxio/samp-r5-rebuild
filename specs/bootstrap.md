@@ -36,6 +36,13 @@ observable behavior:
 - Applying the original patch batches wholesale.
 - Preserving third-party plugins that depend on original internal RVAs.
 
+## Candidate coverage
+
+Version `0.0.1-bootstrap` now passes a real VM load through the original
+`samp.exe`. It implements bounded launch parsing, PE32 host inspection, logging,
+and an out-of-loader-lock worker. It deliberately stops before GTA identity
+hashing, GTA state reads, resources, hooks, or networking.
+
 ## Original runtime sequence
 
 The read-only bootstrap probe has now confirmed:

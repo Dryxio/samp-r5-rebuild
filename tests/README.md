@@ -1,4 +1,11 @@
 # Tests
 
-Test groups will cover unit behavior, protocol fixtures, original-versus-
-candidate differential checks, and deterministic in-game scenarios.
+Run platform-neutral unit tests with:
+
+```sh
+tools/run_unit_tests.sh
+```
+
+Windows candidate deployment is verified in the VM with
+`tools/windows/verify_candidate_bootstrap.ps1` while the candidate GTA process
+is alive.

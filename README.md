@@ -5,11 +5,12 @@ replacement for SA-MP 0.3.7-R5.
 
 ## Current milestone
 
-The frozen reference, clean candidate, deterministic local server, and isolated
-trace installation are operational. The original PE surface, command parser,
-startup thread, GTA variant selection, and runtime state sequence have been
-mapped. The next milestone is a minimal candidate DLL that proves controlled
-load, logging, launch parsing, and worker startup before any GTA hooks exist.
+The frozen reference, deterministic local server, and isolated trace
+installation are operational. The original bootstrap is mapped, and the first
+from-scratch candidate `samp.dll` now loads successfully through the original
+launcher. Version `0.0.1-bootstrap` provides logging, bounded launch parsing,
+and worker startup with no GTA hooks or networking. The next milestone is a
+read-only, runtime-hash-gated GTA observer.
 
 ## Repository boundaries
 
